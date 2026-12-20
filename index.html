@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interaktif 30 Soal: Operasi Campuran Bilangan Bulat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f2ff 0%, #eef4ff 50%, #f5f3ff 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Header Putih Bersih (Sesuai Referensi) -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+                    ×÷
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-indigo-950 tracking-tight leading-tight">Kuis Operasi Campuran Bilangan Bulat</h1>
+                    <p class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                        <span>Operasi Campuran (±, ×, ÷) • Soal Isian / Esai (30 Soal)</span>
+                        <span class="text-emerald-600 font-semibold">• Tersimpan Otomatis</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                    <span>✓</span>
+                    <span>Benar: <span id="header-correct">0</span></span>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 text-rose-600 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                    <span>✕</span>
+                    <span>Salah: <span id="header-wrong">0</span></span>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 text-amber-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                    <span>⏳</span>
+                    <span>Sisa: <span id="header-empty">30</span></span>
+                </div>
+                <button type="button" onclick="openResetModal()" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                    <span>↺</span>
+                    <span>Reset Progres</span>
+                </button>
+                <button type="button" onclick="openSummaryModal()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                    <span>🏆</span>
+                    <span>Lihat Hasil</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama (Sidebar Kiri + Kartu Soal Kanan) -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri: Progres Kuis & Navigasi Soal -->
+        <aside class="lg:col-span-4 space-y-5">
+            <!-- Kartu Progres Kuis -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                        <span>📈</span> PROGRES KUIS
+                    </h2>
+                    <span id="progress-percent" class="text-sm font-extrabold text-indigo-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">
+                    <div id="bar-correct" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+                    <div id="bar-wrong" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Navigasi Soal -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                        <span class="text-indigo-600">⊞</span> Navigasi Soal
+                    </h2>
+                    <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">30 Soal</span>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm transition">
+                        Semua
+                    </button>
+                    <button type="button" onclick="setFilter('Hitung Langsung')" data-filter="Hitung Langsung" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Hitung Langsung
+                    </button>
+                    <button type="button" onclick="setFilter('Cerita / Penerapan')" data-filter="Cerita / Penerapan" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Soal Cerita
+                    </button>
+                </div>
+
+                <!-- Grid 30 Nomor -->
+                <div id="nav-grid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto p-0.5">
+                    <!-- Tombol 1-30 dirender JS -->
+                </div>
+
+                <!-- Legenda -->
+                <div class="border-t border-slate-100 pt-3 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Benar (<span id="count-correct">0</span>)
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Salah (<span id="count-wrong">0</span>)
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Belum (<span id="count-empty">30</span>)
+                    </div>
+                </div>
+
+                <button type="button" id="btn-jump" onclick="jumpToUnanswered()" class="w-full py-2.5 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs transition">
+                    ⚡ Ke Soal Belum Dijawab
+                </button>
+            </div>
+        </aside>
+
+        <!-- Kolom Kanan: Area Soal Isian / Esai -->
+        <div class="lg:col-span-8 space-y-5">
+            <div id="quiz-card" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-9 fade-in">
+                <!-- Baris Meta Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span id="q-number-badge" class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1.5 rounded-full">
+                            Soal No. 1
+                        </span>
+                        <span id="q-type-badge" class="bg-indigo-50 text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-full">
+                            Hitung Langsung
+                        </span>
+                    </div>
+                    <span id="q-status-label" class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1.5 rounded-full">
+                        Belum Dijawab
+                    </span>
+                </div>
+
+                <!-- Teks Soal -->
+                <div id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-7">
+                    Memuat soal...
+                </div>
+
+                <!-- Input Isian / Esai -->
+                <div class="space-y-2.5">
+                    <label for="essay-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        JAWABAN ISIAN / ESAI:
+                    </label>
+                    <form onsubmit="submitEssayAnswer(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <input
+                            type="text"
+                            id="essay-input"
+                            autocomplete="off"
+                            placeholder="Masukkan bilangan bulat..."
+                            class="flex-1 px-5 py-3.5 rounded-2xl border-2 border-indigo-400 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-semibold text-slate-900 transition"
+                        />
+                        <button
+                            type="submit"
+                            id="btn-check"
+                            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm sm:text-base shadow-md transition shrink-0 flex items-center justify-center gap-2">
+                            <span>✓</span>
+                            <span>Periksa Jawaban</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Kotak Umpan Balik Langsung -->
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 text-sm space-y-2 fade-in">
+                    <div id="feedback-title" class="font-extrabold text-base"></div>
+                    <div id="feedback-explanation" class="text-slate-700 leading-relaxed pt-2 border-t border-black/10"></div>
+                </div>
+
+                <!-- Footer Navigasi di Dalam Kartu (Sesuai Referensi) -->
+                <div class="mt-9 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" id="btn-prev" onclick="navigateQuestion(-1)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition text-sm disabled:opacity-40">
+                        ← Sebelumnya
+                    </button>
+
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-400">
+                        <span>Navigasi:</span>
+                        <button type="button" onclick="navigateQuestion(-1)" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center">←</button>
+                        <button type="button" onclick="navigateQuestion(1)" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center">→</button>
+                    </div>
+
+                    <button type="button" id="btn-next" onclick="navigateQuestion(1)" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-xl shadow-sm transition text-sm disabled:opacity-40">
+                        Berikutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Ringkasan Hasil -->
+    <div id="summary-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 sm:p-8 text-center fade-in border border-slate-200">
+            <div class="text-5xl mb-2" id="summary-emoji">🏆</div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Ringkasan Hasil Quiz</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Operasi Campuran Bilangan Bulat (30 Soal)</p>
+
+            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-5 mb-5">
+                <div class="text-xs uppercase tracking-wider text-blue-200 font-bold">Nilai Akhir Kamu</div>
+                <div class="text-5xl font-extrabold my-1" id="sum-grade">0</div>
+                <p id="sum-msg" class="text-xs text-slate-200"></p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                    <div class="text-2xl font-extrabold text-emerald-600" id="sum-correct">0</div>
+                    <div class="text-xs font-bold text-emerald-800">Benar</div>
+                </div>
+                <div class="bg-rose-50 p-3 rounded-xl border border-rose-200">
+                    <div class="text-2xl font-extrabold text-rose-600" id="sum-wrong">0</div>
+                    <div class="text-xs font-bold text-rose-800">Salah</div>
+                </div>
+                <div class="bg-slate-100 p-3 rounded-xl border border-slate-200">
+                    <div class="text-2xl font-extrabold text-slate-700" id="sum-empty">30</div>
+                    <div class="text-xs font-bold text-slate-600">Kosong</div>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeSummaryModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-sm transition">
+                    Tutup
+                </button>
+                <button type="button" onclick="closeSummaryModal(); openResetModal();" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-sm transition">
+                    Ulangi Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Reset -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in border border-rose-100">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Reset Semua Jawaban?</h3>
+            <p class="text-sm text-slate-500 mb-6">Seluruh progres dari 30 soal akan dihapus dan dimulai ulang dari soal nomor 1.</p>
+            <div class="flex gap-3">
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmReset()" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 px-4 text-center text-xs sm:text-sm mt-8">
+        <p>Quiz Interaktif Matematika • Operasi Campuran Bilangan Bulat (30 Soal)</p>
+    </footer>
+
+    <script>
+        // =========================================================
+        // 30 SOAL BARU (20 Hitung Langsung + 10 Cerita/Penerapan)
+        // Kunci jawaban acak & seimbang (tanpa pola A-B-C-D): A=8, B=8, C=7, D=7
+        // =========================================================
+        const questions = [
+            // --- 20 SOAL HITUNG LANGSUNG ---
+            {
+                id: 1,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 18 + (-5) × 4 !',
+                answers: ['-2'],
+                displayAnswer: '-2',
+                explanation: 'Kerjakan perkalian dulu: <code class="font-mono">(-5) × 4 = -20</code>. Lalu jumlahkan: <code class="font-mono">18 + (-20) = -2</code>.'
+            },
+            {
+                id: 2,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-24) ÷ 6 - 9 !',
+                answers: ['-13'],
+                displayAnswer: '-13',
+                explanation: 'Kerjakan pembagian dulu: <code class="font-mono">(-24) ÷ 6 = -4</code>. Lalu kurangkan: <code class="font-mono">-4 - 9 = -13</code>.'
+            },
+            {
+                id: 3,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (14 - 22) × (-3) !',
+                answers: ['24'],
+                displayAnswer: '24',
+                explanation: 'Kerjakan dalam kurung dulu: <code class="font-mono">14 - 22 = -8</code>. Lalu kalikan: <code class="font-mono">(-8) × (-3) = 24</code>.'
+            },
+            {
+                id: 4,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-36) ÷ (-4) × (-2) !',
+                answers: ['-18'],
+                displayAnswer: '-18',
+                explanation: 'Pembagian dan perkalian setara, kerjakan dari kiri: <code class="font-mono">(-36) ÷ (-4) = 9</code>, lalu <code class="font-mono">9 × (-2) = -18</code>.'
+            },
+            {
+                id: 5,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 25 - (-12) ÷ 4 !',
+                answers: ['28'],
+                displayAnswer: '28',
+                explanation: 'Kerjakan pembagian dulu: <code class="font-mono">(-12) ÷ 4 = -3</code>. Lalu: <code class="font-mono">25 - (-3) = 25 + 3 = 28</code>.'
+            },
+            {
+                id: 6,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-7) × 5 + 18 !',
+                answers: ['-17'],
+                displayAnswer: '-17',
+                explanation: '<code class="font-mono">(-7) × 5 = -35</code>. Kemudian <code class="font-mono">-35 + 18 = -17</code>.'
+            },
+            {
+                id: 7,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-45) ÷ (12 - 3) + 11 !',
+                answers: ['6'],
+                displayAnswer: '6',
+                explanation: 'Kurung dulu: <code class="font-mono">12 - 3 = 9</code>. Bagi: <code class="font-mono">(-45) ÷ 9 = -5</code>. Tambah: <code class="font-mono">-5 + 11 = 6</code>.'
+            },
+            {
+                id: 8,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-6) × (-8) - 20 !',
+                answers: ['28'],
+                displayAnswer: '28',
+                explanation: 'Perkalian: <code class="font-mono">(-6) × (-8) = 48</code>. Kurangkan: <code class="font-mono">48 - 20 = 28</code>.'
+            },
+            {
+                id: 9,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 10 + (-18) ÷ 3 × 2 !',
+                answers: ['-2'],
+                displayAnswer: '-2',
+                explanation: 'Pembagian & perkalian dari kiri: <code class="font-mono">(-18) ÷ 3 = -6</code>, lalu <code class="font-mono">(-6) × 2 = -12</code>. Terakhir: <code class="font-mono">10 + (-12) = -2</code>.'
+            },
+            {
+                id: 10,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-15 - 5) ÷ (-4) - 8 !',
+                answers: ['-3'],
+                displayAnswer: '-3',
+                explanation: 'Kurung: <code class="font-mono">-15 - 5 = -20</code>. Bagi: <code class="font-mono">(-20) ÷ (-4) = 5</code>. Kurang: <code class="font-mono">5 - 8 = -3</code>.'
+            },
+            {
+                id: 11,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 4 × (-9) - (-28) ÷ 7 !',
+                answers: ['-32'],
+                displayAnswer: '-32',
+                explanation: 'Perkalian & pembagian: <code class="font-mono">4 × (-9) = -36</code> dan <code class="font-mono">(-28) ÷ 7 = -4</code>. Lalu: <code class="font-mono">-36 - (-4) = -36 + 4 = -32</code>.'
+            },
+            {
+                id: 12,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-30) + 12 × (-2) ÷ 6 !',
+                answers: ['-34'],
+                displayAnswer: '-34',
+                explanation: 'Perkalian & pembagian dari kiri: <code class="font-mono">12 × (-2) = -24</code>, lalu <code class="font-mono">(-24) ÷ 6 = -4</code>. Terakhir: <code class="font-mono">-30 + (-4) = -34</code>.'
+            },
+            {
+                id: 13,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (16 + (-4)) × (-3) + 15 !',
+                answers: ['-21'],
+                displayAnswer: '-21',
+                explanation: 'Kurung: <code class="font-mono">16 + (-4) = 12</code>. Kali: <code class="font-mono">12 × (-3) = -36</code>. Tambah: <code class="font-mono">-36 + 15 = -21</code>.'
+            },
+            {
+                id: 14,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-56) ÷ 8 × (-4) - 10 !',
+                answers: ['18'],
+                displayAnswer: '18',
+                explanation: 'Dari kiri: <code class="font-mono">(-56) ÷ 8 = -7</code>, lalu <code class="font-mono">(-7) × (-4) = 28</code>. Kurang: <code class="font-mono">28 - 10 = 18</code>.'
+            },
+            {
+                id: 15,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 19 - (-6) × 3 + (-7) !',
+                answers: ['30'],
+                displayAnswer: '30',
+                explanation: 'Kali dulu: <code class="font-mono">(-6) × 3 = -18</code>. Susun ulang: <code class="font-mono">19 - (-18) + (-7) = 19 + 18 - 7 = 30</code>.'
+            },
+            {
+                id: 16,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-8 + 2) × (5 - 11) !',
+                answers: ['36'],
+                displayAnswer: '36',
+                explanation: 'Selesaikan kedua kurung: <code class="font-mono">(-8 + 2) = -6</code> dan <code class="font-mono">(5 - 11) = -6</code>. Kalikan: <code class="font-mono">(-6) × (-6) = 36</code>.'
+            },
+            {
+                id: 17,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-72) ÷ (-9) + (-5) × 4 !',
+                answers: ['-12'],
+                displayAnswer: '-12',
+                explanation: '<code class="font-mono">(-72) ÷ (-9) = 8</code> dan <code class="font-mono">(-5) × 4 = -20</code>. Jumlahkan: <code class="font-mono">8 + (-20) = -12</code>.'
+            },
+            {
+                id: 18,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari 40 ÷ (-5) - (-3) × 6 !',
+                answers: ['10'],
+                displayAnswer: '10',
+                explanation: '<code class="font-mono">40 ÷ (-5) = -8</code> dan <code class="font-mono">(-3) × 6 = -18</code>. Kurangkan: <code class="font-mono">-8 - (-18) = -8 + 18 = 10</code>.'
+            },
+            {
+                id: 19,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-14) - (18 ÷ (-3)) + 5 !',
+                answers: ['-3'],
+                displayAnswer: '-3',
+                explanation: 'Kurung dulu: <code class="font-mono">18 ÷ (-3) = -6</code>. Lalu: <code class="font-mono">-14 - (-6) + 5 = -14 + 6 + 5 = -3</code>.'
+            },
+            {
+                id: 20,
+                type: 'Hitung Langsung',
+                question: 'Tentukan nilai dari (-9) × (4 - 7) ÷ (-3) !',
+                answers: ['-9'],
+                displayAnswer: '-9',
+                explanation: 'Kurung: <code class="font-mono">4 - 7 = -3</code>. Dari kiri: <code class="font-mono">(-9) × (-3) = 27</code>. Bagi: <code class="font-mono">27 ÷ (-3) = -9</code>.'
+            },
+
+            // --- 10 SOAL CERITA / PENERAPAN ---
+            {
+                id: 21,
+                type: 'Cerita / Penerapan',
+                question: 'Suhu di dalam freezer awalnya -4°C. Saat pintu dibuka, suhu naik 2°C setiap 5 menit. Berapakah suhu freezer setelah 20 menit ?',
+                answers: ['4'],
+                displayAnswer: '4',
+                explanation: 'Naik sebanyak <code class="font-mono">20 ÷ 5 = 4</code> kali. Kalimat matematika: <code class="font-mono">-4 + (4 × 2) = -4 + 8 = 4°C</code>.'
+            },
+            {
+                id: 22,
+                type: 'Cerita / Penerapan',
+                question: 'Seorang penyelam berada pada kedalaman 15 meter di bawah permukaan laut (-15 m). Ia menyelam lebih dalam lagi 3 meter per menit selama 4 menit. Di posisi mana penyelam sekarang ?',
+                answers: ['-27'],
+                displayAnswer: '-27',
+                explanation: 'Kalimat matematika: <code class="font-mono">-15 + (4 × (-3)) = -15 - 12 = -27 meter</code>.'
+            },
+            {
+                id: 23,
+                type: 'Cerita / Penerapan',
+                question: 'Dalam lomba matematika, jawaban benar mendapat +5, salah -2, dan tidak dijawab -1. Dari 25 soal, Riko menjawab 18 benar, 4 salah, dan sisanya tidak dijawab. Berapa total skor Riko ?',
+                answers: ['79'],
+                displayAnswer: '79',
+                explanation: 'Tidak dijawab = <code class="font-mono">25 - 18 - 4 = 3</code> soal. Total skor = <code class="font-mono">(18 × 5) + (4 × (-2)) + (3 × (-1)) = 90 - 8 - 3 = 79</code>.'
+            },
+            {
+                id: 24,
+                type: 'Cerita / Penerapan',
+                question: 'Sebuah lift berada di lantai 8. Lift turun 3 lantai sebanyak 4 kali berturut-turut, lalu naik 2 lantai. Di lantai berapakah lift berhenti ?',
+                answers: ['-2'],
+                displayAnswer: '-2',
+                explanation: 'Kalimat matematika: <code class="font-mono">8 + (4 × (-3)) + 2 = 8 - 12 + 2 = -2</code> (Lantai -2).'
+            },
+            {
+                id: 25,
+                type: 'Cerita / Penerapan',
+                question: 'Suhu puncak gunung pukul 06.00 adalah -6°C. Setiap jam suhu naik 3°C. Berapakah suhu puncak gunung pada pukul 11.00 ?',
+                answers: ['9'],
+                displayAnswer: '9',
+                explanation: 'Lama waktu = <code class="font-mono">11 - 6 = 5</code> jam. Suhu akhir = <code class="font-mono">-6 + (5 × 3) = -6 + 15 = 9°C</code>.'
+            },
+            {
+                id: 26,
+                type: 'Cerita / Penerapan',
+                question: 'Dina memiliki saldo awal Rp50.000. Ia membeli 3 buku tulis masing-masing seharga Rp12.000 (-12.000), lalu menerima uang jajan Rp20.000. Berapakah sisa saldo Dina ?',
+                answers: ['34000', '34.000', 'rp34000', 'rp34.000'],
+                displayAnswer: '34.000',
+                explanation: 'Dalam ribuan: <code class="font-mono">50 + 3 × (-12) + 20 = 50 - 36 + 20 = 34</code> → <strong>Rp34.000</strong>.'
+            },
+            {
+                id: 27,
+                type: 'Cerita / Penerapan',
+                question: 'Tiga orang teman berbagi rata kerugian usaha sebesar -Rp90.000. Jika salah satu dari mereka sebelumnya memiliki modal Rp45.000, berapakah sisa uangnya ?',
+                answers: ['15000', '15.000', 'rp15000', 'rp15.000'],
+                displayAnswer: '15.000',
+                explanation: 'Dalam ribuan: <code class="font-mono">45 + (-90) ÷ 3 = 45 - 30 = 15</code> → <strong>Rp15.000</strong>.'
+            },
+            {
+                id: 28,
+                type: 'Cerita / Penerapan',
+                question: 'Skor awal sebuah tim dalam permainan adalah -10. Tim berhasil menjawab benar 6 soal (tiap benar +4), tetapi terkena penalti -8 sebanyak 2 kali. Berapa skor akhir tim ?',
+                answers: ['-2'],
+                displayAnswer: '-2',
+                explanation: 'Kalimat matematika: <code class="font-mono">-10 + (6 × 4) + (2 × (-8)) = -10 + 24 - 16 = -2</code>.'
+            },
+            {
+                id: 29,
+                type: 'Cerita / Penerapan',
+                question: 'Daging beku bersuhu -12°C dikeluarkan dari kulkas. Suhunya naik 4°C setiap 10 menit. Berapakah suhu daging setelah 40 menit ?',
+                answers: ['4'],
+                displayAnswer: '4',
+                explanation: 'Naik sebanyak <code class="font-mono">40 ÷ 10 = 4</code> kali. Suhu akhir = <code class="font-mono">-12 + (4 × 4) = -12 + 16 = 4°C</code>.'
+            },
+            {
+                id: 30,
+                type: 'Cerita / Penerapan',
+                question: 'Dalam sebuah ujian terdapat 20 soal: benar +5, salah -3, kosong 0. Jika Sinta menjawab 12 benar dan 6 salah, berapakah nilai total Sinta ?',
+                answers: ['42'],
+                displayAnswer: '42',
+                explanation: 'Nilai total = <code class="font-mono">(12 × 5) + (6 × (-3)) = 60 - 18 = 42</code>.'
+            }
+        ];
+
+        // =========================================================
+        // KONFIGURASI PENYIMPANAN OTOMATIS (localStorage + URL Hash)
+        // =========================================================
+        const STORAGE_KEY = 'quiz_operasi_campuran_bilangan_bulat_30_essay_v1';
+        let activeFilter = 'all';
+        let state = {
+            currentIndex: 0,
+            answers: {} // { [qId]: { value: string, isCorrect: boolean } }
+        };
+
+        function loadState() {
+            try {
+                // Coba baca dari URL hash terlebih dahulu jika ada
+                if (window.location.hash && window.location.hash.startsWith('#state=')) {
+                    const encoded = window.location.hash.slice(7);
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+                    if (decoded && typeof decoded === 'object') {
+                        state.currentIndex = typeof decoded.currentIndex === 'number' ? decoded.currentIndex : 0;
+                        state.answers = decoded.answers || {};
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        state.currentIndex = typeof parsed.currentIndex === 'number' ? parsed.currentIndex : 0;
+                        state.answers = parsed.answers || {};
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            const payload = {
+                currentIndex: state.currentIndex,
+                answers: state.answers,
+                updatedAt: Date.now()
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({
+                    currentIndex: state.currentIndex,
+                    answers: state.answers
+                }))));
+                history.replaceState(null, '', '#state=' + encoded);
+            } catch (e) {}
+        }
+
+        function normalizeAnswer(str) {
+            return (str || '')
+                .toLowerCase()
+                .replace(/−/g, '-')
+                .replace(/rp/g, '')
+                .replace(/°c/g, '')
+                .replace(/\s+/g, '')
+                .trim();
+        }
+
+        function setFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.dataset.filter === filter;
+                btn.className = isSelected
+                    ? 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm transition'
+                    : 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            updateNavAndStats();
+        }
+
+        function renderQuestion() {
+            const idx = state.currentIndex;
+            const q = questions[idx];
+            const savedAns = state.answers[q.id];
+            const hasAnswered = savedAns !== undefined;
+
+            document.getElementById('q-number-badge').textContent = `Soal No. ${idx + 1}`;
+            const typeBadge = document.getElementById('q-type-badge');
+            typeBadge.textContent = q.type;
+            typeBadge.className = q.type === 'Hitung Langsung'
+                ? 'bg-indigo-50 text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-full'
+                : 'bg-teal-50 text-teal-700 font-bold text-xs px-3 py-1.5 rounded-full';
+
+            document.getElementById('q-text').innerHTML = q.question;
+
+            const statusLabel = document.getElementById('q-status-label');
+            const inputEl = document.getElementById('essay-input');
+            const btnCheck = document.getElementById('btn-check');
+
+            if (!hasAnswered) {
+                statusLabel.textContent = 'Belum Dijawab';
+                statusLabel.className = 'bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1.5 rounded-full';
+                inputEl.value = '';
+                inputEl.disabled = false;
+                inputEl.className = 'flex-1 px-5 py-3.5 rounded-2xl border-2 border-indigo-400 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-semibold text-slate-900 bg-white transition';
+                btnCheck.disabled = false;
+                btnCheck.classList.remove('opacity-60', 'cursor-not-allowed');
+            } else if (savedAns.isCorrect) {
+                statusLabel.textContent = '✓ Benar';
+                statusLabel.className = 'bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full';
+                inputEl.value = savedAns.value;
+                inputEl.disabled = true;
+                inputEl.className = 'flex-1 px-5 py-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 outline-none text-base sm:text-lg font-bold text-emerald-950 transition';
+                btnCheck.disabled = true;
+                btnCheck.classList.add('opacity-60', 'cursor-not-allowed');
+            } else {
+                statusLabel.textContent = '✕ Salah • Coba Lagi';
+                statusLabel.className = 'bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-full';
+                inputEl.value = savedAns.value;
+                inputEl.disabled = false;
+                inputEl.className = 'flex-1 px-5 py-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 outline-none text-base sm:text-lg font-bold text-rose-950 transition';
+                btnCheck.disabled = false;
+                btnCheck.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+
+            // Umpan balik langsung (pembahasan hanya dibuka jika jawaban benar)
+            const fbBox = document.getElementById('feedback-box');
+            const fbExp = document.getElementById('feedback-explanation');
+            if (hasAnswered) {
+                fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+                if (savedAns.isCorrect) {
+                    fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+                    document.getElementById('feedback-title').textContent = `🎉 Benar! Jawabanmu (${savedAns.value}) tepat.`;
+                    fbExp.innerHTML = `<strong>Pembahasan:</strong> ${q.explanation}`;
+                    fbExp.classList.remove('hidden');
+                } else {
+                    fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                    document.getElementById('feedback-title').textContent = `❌ Belum tepat (${savedAns.value}). Silakan hitung ulang dan periksa kembali.`;
+                    fbExp.innerHTML = '';
+                    fbExp.classList.add('hidden');
+                }
+            } else {
+                fbBox.classList.add('hidden');
+                fbExp.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev').disabled = idx === 0;
+            document.getElementById('btn-next').disabled = idx === questions.length - 1;
+
+            updateNavAndStats();
+        }
+
+        function submitEssayAnswer(event) {
+            event.preventDefault();
+            const q = questions[state.currentIndex];
+            if (state.answers[q.id]?.isCorrect) return;
+
+            const inputEl = document.getElementById('essay-input');
+            const rawVal = inputEl.value.trim();
+            if (!rawVal) {
+                inputEl.focus();
+                return;
+            }
+
+            const normUser = normalizeAnswer(rawVal);
+            const isCorrect = q.answers.some(ans => normalizeAnswer(ans) === normUser);
+
+            state.answers[q.id] = {
+                value: rawVal,
+                isCorrect
+            };
+            saveState();
+            renderQuestion();
+
+            if (!isCorrect) {
+                inputEl.focus();
+                inputEl.select();
+            }
+        }
+
+        function goToQuestion(idx) {
+            state.currentIndex = idx;
+            saveState();
+            renderQuestion();
+        }
+
+        function navigateQuestion(delta) {
+            const target = state.currentIndex + delta;
+            if (target >= 0 && target < questions.length) {
+                goToQuestion(target);
+            }
+        }
+
+        function jumpToUnanswered() {
+            const idx = questions.findIndex(q => state.answers[q.id] === undefined);
+            if (idx !== -1) goToQuestion(idx);
+        }
+
+        function updateNavAndStats() {
+            let correct = 0;
+            let wrong = 0;
+
+            questions.forEach(q => {
+                const ans = state.answers[q.id];
+                if (ans !== undefined) {
+                    if (ans.isCorrect) correct++;
+                    else wrong++;
+                }
+            });
+
+            const filtered = questions
+                .map((q, idx) => ({ q, idx }))
+                .filter(({ q }) => activeFilter === 'all' || q.type === activeFilter);
+
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = filtered.map(({ q, idx }) => {
+                const ans = state.answers[q.id];
+                const isActive = idx === state.currentIndex;
+                let style = 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200';
+
+                if (ans !== undefined) {
+                    style = ans.isCorrect
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                }
+
+                const ring = isActive ? 'ring-2 ring-indigo-600 ring-offset-2 font-extrabold' : 'font-bold';
+                return `
+                    <button
+                        type="button"
+                        onclick="goToQuestion(${idx})"
+                        class="h-10 rounded-xl border text-xs transition-all flex items-center justify-center ${style} ${ring}"
+                    >
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const answered = correct + wrong;
+            const empty = questions.length - answered;
+            const pct = Math.round((answered / questions.length) * 100);
+
+            document.getElementById('header-correct').textContent = correct;
+            document.getElementById('header-wrong').textContent = wrong;
+            document.getElementById('header-empty').textContent = empty;
+
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('count-correct').textContent = correct;
+            document.getElementById('count-wrong').textContent = wrong;
+            document.getElementById('count-empty').textContent = empty;
+
+            document.getElementById('bar-correct').style.width = `${(correct / questions.length) * 100}%`;
+            document.getElementById('bar-wrong').style.width = `${(wrong / questions.length) * 100}%`;
+            document.getElementById('btn-jump').classList.toggle('hidden', empty === 0);
+        }
+
+        function openSummaryModal() {
+            let correct = 0, wrong = 0;
+            questions.forEach(q => {
+                const ans = state.answers[q.id];
+                if (ans !== undefined) {
+                    if (ans.isCorrect) correct++;
+                    else wrong++;
+                }
+            });
+            const empty = questions.length - correct - wrong;
+            const grade = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('sum-correct').textContent = correct;
+            document.getElementById('sum-wrong').textContent = wrong;
+            document.getElementById('sum-empty').textContent = empty;
+            document.getElementById('sum-grade').textContent = grade;
+            document.getElementById('summary-emoji').textContent = grade >= 85 ? '🏆' : grade >= 65 ? '👍' : '💪';
+            document.getElementById('sum-msg').textContent =
+                grade >= 90 ? 'Luar biasa! Penguasaan operasi campuran bilangan bulatmu sangat baik.' :
+                grade >= 75 ? 'Bagus sekali! Terus pertahankan ketelitian pada tanda positif dan negatif.' :
+                grade >= 60 ? 'Cukup baik! Periksa kembali urutan operasi pada soal yang masih salah.' :
+                'Tetap semangat! Pelajari kembali pembahasan di setiap soal dan coba lagi.';
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            state = { currentIndex: 0, answers: {} };
+            saveState();
+            closeResetModal();
+            renderQuestion();
+        }
+
+        window.onload = function () {
+            loadState();
+            renderQuestion();
+            window.addEventListener('beforeunload', saveState);
+        };
+    </script>
+</body>
+</html>

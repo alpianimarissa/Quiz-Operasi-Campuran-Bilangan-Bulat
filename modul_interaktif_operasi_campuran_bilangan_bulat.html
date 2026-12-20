@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Operasi Campuran Bilangan Bulat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Navigasi Atas Sticky -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                        ±
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base block leading-tight">Matematika Bilangan Bulat</span>
+                        <span class="text-xs text-slate-500 hidden sm:block">Modul Operasi Campuran Interaktif</span>
+                    </div>
+                </div>
+                
+                <!-- Menu Navigasi Bagian -->
+                <div class="hidden md:flex space-x-1 text-sm font-medium">
+                    <a href="#tujuan" class="px-3 py-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition">1. Tujuan</a>
+                    <a href="#warmup" class="px-3 py-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition">2. Warm-Up</a>
+                    <a href="#koneksi" class="px-3 py-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition">3. Koneksi Nyata</a>
+                    <a href="#materi" class="px-3 py-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition">4. Materi</a>
+                    <a href="#latihan" class="px-3 py-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition">5. Latihan (8)</a>
+                </div>
+
+                <!-- Indikator Progres Singkat -->
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                    <span class="text-xs font-medium text-slate-600">Skor Total:</span>
+                    <span id="global-score" class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">0 / 16</span>
+                </div>
+            </div>
+        </div>
+        <!-- Navigasi Mobile Horizontal Scroll -->
+        <div class="md:hidden flex overflow-x-auto border-t border-slate-100 px-4 py-2 space-x-2 text-xs font-medium bg-white">
+            <a href="#tujuan" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">1. Tujuan</a>
+            <a href="#warmup" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">2. Warm-Up (8)</a>
+            <a href="#koneksi" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">3. Koneksi Nyata</a>
+            <a href="#materi" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">4. Materi & Contoh</a>
+            <a href="#latihan" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">5. Latihan Terbimbing (8)</a>
+        </div>
+    </nav>
+
+    <!-- Header Hero -->
+    <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wider uppercase mb-4">
+                Aljabar & Aritmetika Dasar
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                Operasi Hitung Campuran <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Bilangan Bulat</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Kuasai urutan pengerjaan operasi hitung (tanda kurung, perkalian, pembagian, penjumlahan, dan pengurangan) pada bilangan bulat positif dan negatif secara sistematis.
+            </p>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 1: TUJUAN PEMBELAJARAN                             -->
+        <!-- ========================================================= -->
+        <section id="tujuan" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+                        <p class="text-sm text-slate-500">Target kompetensi yang akan kamu kuasai setelah menyelesaikan modul ini</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-sm">✓</div>
+                        <p class="text-sm sm:text-base text-slate-700">Mengingat kembali aturan tanda pada penjumlahan, pengurangan, perkalian, dan pembagian bilangan bulat.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-sm">✓</div>
+                        <p class="text-sm sm:text-base text-slate-700">Memahami dan menerapkan hierarki urutan pengerjaan operasi hitung (Kurung → ×/÷ → +/−).</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-sm">✓</div>
+                        <p class="text-sm sm:text-base text-slate-700">Menyelesaikan operasi campuran bilangan bulat secara bertahap dan akurat tanpa terjebak tanda negatif.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-sm">✓</div>
+                        <p class="text-sm sm:text-base text-slate-700">Memodelkan dan menyelesaikan masalah sehari-hari menggunakan kalimat matematika operasi campuran.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 2: WARM-UP (8 SOAL OPERASI BILANGAN BULAT)         -->
+        <!-- ========================================================= -->
+        <section id="warmup" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 sm:p-8 border-b border-slate-200 bg-gradient-to-r from-amber-50 to-orange-50/50">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">2</span>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Warm-Up: Operasi Dasar Bilangan Bulat</h2>
+                                <p class="text-sm text-slate-600">8 soal pemanasan (+, −, ×, ÷) untuk menyegarkan ingatan sebelum masuk ke operasi campuran</p>
+                            </div>
+                        </div>
+                        <div class="bg-white px-4 py-2 rounded-xl border border-amber-200 shadow-sm self-start sm:self-auto">
+                            <span class="text-xs text-slate-500 block">Skor Warm-Up</span>
+                            <span id="warmup-score" class="text-lg font-bold text-amber-600">0 / 8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontainer Daftar 8 Soal Warm-Up -->
+                <div id="warmup-container" class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Soal akan dirender oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 3: KONEKSI NYATA                                   -->
+        <!-- ========================================================= -->
+        <section id="koneksi" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Koneksi Nyata dalam Kehidupan</h2>
+                        <p class="text-sm text-slate-500">Bagaimana operasi campuran bilangan bulat bekerja di sekitar kita?</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Kartu 1: Suhu -->
+                    <div class="rounded-xl border border-slate-200 p-5 bg-gradient-to-b from-sky-50/70 to-white hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">
+                            🌡️
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-2">Kontrol Suhu Laboratorium</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Suhu ruang awal <strong>18°C</strong>. Pendingin dinyalakan selama <strong>4 jam</strong> dan suhu turun <strong>5°C per jam</strong>.
+                        </p>
+                        <div class="p-3 bg-sky-100/60 rounded-lg text-xs text-sky-900 font-medium">
+                            Suhu akhir ruangan dihitung dengan:<br>
+                            <span class="font-mono font-bold text-sm mt-1 inline-block">18 + 4 × (-5) = 18 - 20 = -2°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Sistem Skor -->
+                    <div class="rounded-xl border border-slate-200 p-5 bg-gradient-to-b from-indigo-50/70 to-white hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4">
+                            🏆
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-2">Skor Turnamen / Ujian</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Benar <strong>+4</strong>, salah <strong>-2</strong>. Jika peserta menjawab <strong>15 benar</strong> dan <strong>4 salah</strong>, berapakah total nilainya?
+                        </p>
+                        <div class="p-3 bg-indigo-100/60 rounded-lg text-xs text-indigo-900 font-medium">
+                            Total skor dihitung sekaligus:<br>
+                            <span class="font-mono font-bold text-sm mt-1 inline-block">15 × 4 + 4 × (-2) = 60 - 8 = 52</span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Keuangan -->
+                    <div class="rounded-xl border border-slate-200 p-5 bg-gradient-to-b from-rose-50/70 to-white hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                            💳
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-2">Saldo & Pembagian Tagihan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Dua teman patungan membayar tagihan <strong>Rp120.000</strong> (<strong>-120.000</strong>), lalu masing-masing memiliki saldo awal <strong>Rp100.000</strong>.
+                        </p>
+                        <div class="p-3 bg-rose-100/60 rounded-lg text-xs text-rose-900 font-medium">
+                            Sisa saldo tiap orang:<br>
+                            <span class="font-mono font-bold text-sm mt-1 inline-block">100 + (-120) ÷ 2 = 40 (rb)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 4: MATERI LENGKAP & CONTOH SOAL                    -->
+        <!-- ========================================================= -->
+        <section id="materi" class="scroll-mt-24 space-y-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Materi Lengkap: Operasi Campuran Bilangan Bulat</h2>
+                        <p class="text-sm text-slate-500">Hierarki prioritas operasi hitung, simulasi langkah demi langkah, dan contoh soal</p>
+                    </div>
+                </div>
+
+                <!-- Sub-bagian A: Hierarki Urutan Operasi -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                        A. Aturan Urutan Operasi (Hierarki)
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
+                        Dalam operasi campuran bilangan bulat, kita <strong>tidak boleh</strong> asal menghitung dari kiri ke kanan. Gunakan urutan prioritas berikut:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold mb-2">Prioritas 1</span>
+                            <h4 class="font-bold text-slate-900 text-base mb-1">Tanda Kurung ( ... )</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Kerjakan terlebih dahulu semua operasi yang berada di dalam tanda kurung.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold mb-2">Prioritas 2</span>
+                            <h4 class="font-bold text-slate-900 text-base mb-1">Perkalian (×) & Pembagian (÷)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Kedudukannya <strong>setara</strong>. Jika keduanya muncul berurutan, kerjakan dari <strong>kiri ke kanan</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold mb-2">Prioritas 3</span>
+                            <h4 class="font-bold text-slate-900 text-base mb-1">Penjumlahan (+) & Pengurangan (−)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Kedudukannya <strong>setara</strong>. Kerjakan paling akhir dari <strong>kiri ke kanan</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-bagian B: Simulator Langkah Interaktif -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                        B. Simulator Langkah Operasi Campuran
+                    </h3>
+                    <div class="bg-slate-900 text-white rounded-xl p-5 sm:p-6 shadow-md border border-slate-700">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">🧪 Lihat Urutan Pengerjaan</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="loadSimulator(0)" class="sim-tab px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white">Kasus 1</button>
+                                <button type="button" onclick="loadSimulator(1)" class="sim-tab px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Kasus 2</button>
+                                <button type="button" onclick="loadSimulator(2)" class="sim-tab px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Kasus 3</button>
+                            </div>
+                        </div>
+
+                        <div id="sim-expression" class="font-mono text-xl sm:text-2xl font-bold text-center py-3 px-4 bg-slate-800 rounded-xl border border-slate-700 text-amber-300 mb-4">
+                            <!-- Diisi oleh JS -->
+                        </div>
+
+                        <div id="sim-steps" class="space-y-2 text-sm">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-bagian C: Contoh Soal & Pembahasan Lengkap -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                        C. Contoh Soal dan Pembahasan Lengkap
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Contoh 1 -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Contoh 1 • Campuran Tanpa Kurung</span>
+                                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-medium">×/÷ dulu</span>
+                            </div>
+                            <div class="p-4 sm:p-5 bg-white space-y-2 text-sm">
+                                <p class="font-semibold text-slate-900">Hitunglah: <code class="font-mono bg-slate-100 px-2 py-0.5 rounded">12 + (-4) × 5 - (-10) ÷ 2</code></p>
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+                                    <p>1. Kerjakan perkalian dan pembagian terlebih dahulu:</p>
+                                    <p class="font-mono ml-3">(-4) × 5 = <strong>-20</strong> &nbsp;|&nbsp; (-10) ÷ 2 = <strong>-5</strong></p>
+                                    <p>2. Susun kembali kalimat matematikanya:</p>
+                                    <p class="font-mono ml-3">12 + (-20) - (-5)</p>
+                                    <p>3. Kerjakan dari kiri ke kanan:</p>
+                                    <p class="font-mono ml-3">12 - 20 + 5 = -8 + 5 = <strong class="text-blue-700">-3</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 2 -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Contoh 2 • Campuran dengan Tanda Kurung</span>
+                                <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-medium">Kurung dulu</span>
+                            </div>
+                            <div class="p-4 sm:p-5 bg-white space-y-2 text-sm">
+                                <p class="font-semibold text-slate-900">Hitunglah: <code class="font-mono bg-slate-100 px-2 py-0.5 rounded">(-15 + 3) × (-4) - 24 ÷ (-6)</code></p>
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+                                    <p>1. Selesaikan operasi di dalam tanda kurung:</p>
+                                    <p class="font-mono ml-3">(-15 + 3) = <strong>-12</strong></p>
+                                    <p>2. Kalimat menjadi: <code class="font-mono">(-12) × (-4) - 24 ÷ (-6)</code></p>
+                                    <p>3. Kerjakan perkalian & pembagian:</p>
+                                    <p class="font-mono ml-3">(-12) × (-4) = <strong>48</strong> &nbsp;|&nbsp; 24 ÷ (-6) = <strong>-4</strong></p>
+                                    <p>4. Terakhir kurangkan: <code class="font-mono">48 - (-4) = 48 + 4 = <strong class="text-blue-700">52</strong></code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 3 -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Contoh 3 • Operasi Beruntun Setara</span>
+                                <span class="text-xs bg-teal-100 text-teal-700 px-2 py-0.5 rounded font-medium">Kiri ke kanan</span>
+                            </div>
+                            <div class="p-4 sm:p-5 bg-white space-y-2 text-sm">
+                                <p class="font-semibold text-slate-900">Hitunglah: <code class="font-mono bg-slate-100 px-2 py-0.5 rounded">(-60) ÷ 5 × (-3) + (-8)</code></p>
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+                                    <p>1. Pembagian dan perkalian setara, kerjakan dari kiri:</p>
+                                    <p class="font-mono ml-3">(-60) ÷ 5 = <strong>-12</strong></p>
+                                    <p>2. Lanjutkan perkalian:</p>
+                                    <p class="font-mono ml-3">(-12) × (-3) = <strong>36</strong></p>
+                                    <p>3. Tambahkan dengan (-8): <code class="font-mono">36 + (-8) = <strong class="text-blue-700">28</strong></code></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 5: LATIHAN SOAL TERBIMBING (8 SOAL)                -->
+        <!-- ========================================================= -->
+        <section id="latihan" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 sm:p-8 border-b border-slate-200 bg-gradient-to-r from-blue-50 to-indigo-50/60">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">5</span>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Latihan Soal Terbimbing (8 Soal)</h2>
+                                <p class="text-sm text-slate-600">Gunakan tombol <strong>"💡 Minta Petunjuk"</strong> untuk melihat urutan langkah yang tepat!</p>
+                            </div>
+                        </div>
+                        <div class="bg-white px-4 py-2 rounded-xl border border-indigo-200 shadow-sm self-start sm:self-auto">
+                            <span class="text-xs text-slate-500 block">Skor Latihan</span>
+                            <span id="latihan-score" class="text-lg font-bold text-indigo-600">0 / 8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontainer Daftar 8 Soal Latihan Terbimbing -->
+                <div id="latihan-container" class="p-6 sm:p-8 space-y-8 divide-y divide-slate-100">
+                    <!-- Soal akan dirender oleh JavaScript -->
+                </div>
+
+                <!-- Ringkasan Akhir & Tombol Reset -->
+                <div class="p-6 sm:p-8 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900">Evaluasi Hasil Belajar</h4>
+                        <p class="text-sm text-slate-600" id="summary-feedback">Kerjakan seluruh soal Warm-Up dan Latihan Terbimbing untuk melihat evaluasi belajarmu.</p>
+                    </div>
+                    <button onclick="resetAllProgress()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition shadow-sm whitespace-nowrap">
+                        ↺ Ulangi Semua Soal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-4 text-center text-xs sm:text-sm mt-12">
+        <p>Modul Interaktif Pembelajaran Matematika • Topik: Operasi Campuran Bilangan Bulat</p>
+    </footer>
+
+    <script>
+        // =========================================================
+        // DATA 8 SOAL WARM-UP (OPERASI DASAR BILANGAN BULAT)
+        // =========================================================
+        const warmupQuestions = [
+            { id: 'wu-1', tag: 'Penjumlahan', question: '-15 + 23 = ...', answer: '8', explanation: 'Tanda berbeda → cari selisih: 23 - 15 = 8 (positif).' },
+            { id: 'wu-2', tag: 'Pengurangan', question: '-9 - (-14) = ...', answer: '5', explanation: '-9 - (-14) = -9 + 14 = 5.' },
+            { id: 'wu-3', tag: 'Pengurangan', question: '7 - 19 = ...', answer: '-12', explanation: '7 - 19 = -12 (negatif karena pengurang lebih besar).' },
+            { id: 'wu-4', tag: 'Penjumlahan', question: '-16 + (-11) = ...', answer: '-27', explanation: 'Tanda sama negatif → jumlahkan angkanya: -(16 + 11) = -27.' },
+            { id: 'wu-5', tag: 'Perkalian', question: '(-7) × 8 = ...', answer: '-56', explanation: 'Negatif × positif = negatif → -56.' },
+            { id: 'wu-6', tag: 'Perkalian', question: '(-9) × (-6) = ...', answer: '54', explanation: 'Negatif × negatif = positif → 54.' },
+            { id: 'wu-7', tag: 'Pembagian', question: '(-84) ÷ 7 = ...', answer: '-12', explanation: 'Negatif ÷ positif = negatif → -12.' },
+            { id: 'wu-8', tag: 'Pembagian', question: '(-96) ÷ (-8) = ...', answer: '12', explanation: 'Negatif ÷ negatif = positif → 12.' }
+        ];
+
+        // =========================================================
+        // DATA SIMULATOR LANGKAH
+        // =========================================================
+        const simCases = [
+            {
+                expr: '20 + (-6) × 4',
+                steps: [
+                    'Langkah 1 (Perkalian dulu): (-6) × 4 = -24',
+                    'Langkah 2 (Penjumlahan): 20 + (-24) = -4',
+                    'Hasil Akhir: -4'
+                ]
+            },
+            {
+                expr: '(12 - 20) × (-3) + 10',
+                steps: [
+                    'Langkah 1 (Dalam kurung dulu): 12 - 20 = -8',
+                    'Langkah 2 (Perkalian): (-8) × (-3) = 24',
+                    'Langkah 3 (Penjumlahan): 24 + 10 = 34',
+                    'Hasil Akhir: 34'
+                ]
+            },
+            {
+                expr: '(-36) ÷ 6 × (-2) - (-5)',
+                steps: [
+                    'Langkah 1 (Setara, dari kiri ÷): (-36) ÷ 6 = -6',
+                    'Langkah 2 (Lanjut ke ×): (-6) × (-2) = 12',
+                    'Langkah 3 (Pengurangan): 12 - (-5) = 12 + 5 = 17',
+                    'Hasil Akhir: 17'
+                ]
+            }
+        ];
+
+        // =========================================================
+        // DATA 8 SOAL LATIHAN TERBIMBING (OPERASI CAMPURAN)
+        // =========================================================
+        const latihanQuestions = [
+            {
+                id: 'lt-1',
+                level: 'Dasar • Perkalian & Penjumlahan',
+                question: 'Hitunglah hasil dari:  15 + (-4) × 6 = ...',
+                hint: 'Dahulukan perkalian: hitung (-4) × 6 terlebih dahulu, baru tambahkan hasilnya ke 15.',
+                answer: '-9',
+                explanation: 'Langkah 1: (-4) × 6 = -24. Langkah 2: 15 + (-24) = -9.'
+            },
+            {
+                id: 'lt-2',
+                level: 'Dasar • Pembagian & Pengurangan',
+                question: 'Hitunglah hasil dari:  (-40) ÷ 8 - 7 = ...',
+                hint: 'Kerjakan pembagian (-40) ÷ 8 dulu, lalu kurangkan hasilnya dengan 7.',
+                answer: '-12',
+                explanation: 'Langkah 1: (-40) ÷ 8 = -5. Langkah 2: -5 - 7 = -12.'
+            },
+            {
+                id: 'lt-3',
+                level: 'Menengah • Tanda Kurung',
+                question: 'Hitunglah hasil dari:  (-12 + 5) × (-4) = ...',
+                hint: 'Selesaikan operasi di dalam kurung (-12 + 5) terlebih dahulu, lalu kalikan dengan (-4).',
+                answer: '28',
+                explanation: 'Langkah 1: (-12 + 5) = -7. Langkah 2: (-7) × (-4) = 28.'
+            },
+            {
+                id: 'lt-4',
+                level: 'Menengah • Operasi Setara Beruntun',
+                question: 'Hitunglah hasil dari:  (-48) ÷ (-6) × (-5) = ...',
+                hint: 'Pembagian dan perkalian setara, kerjakan dari kiri ke kanan: (-48) ÷ (-6) lalu kali (-5).',
+                answer: '-40',
+                explanation: 'Langkah 1: (-48) ÷ (-6) = 8. Langkah 2: 8 × (-5) = -40.'
+            },
+            {
+                id: 'lt-5',
+                level: 'Menengah • Campuran Lengkap',
+                question: 'Hitunglah hasil dari:  (-10) × 3 - (-24) ÷ 6 = ...',
+                hint: 'Hitung (-10) × 3 dan (-24) ÷ 6 secara terpisah, kemudian kurangkan hasilnya.',
+                answer: '-26',
+                explanation: 'Langkah 1: (-10) × 3 = -30 dan (-24) ÷ 6 = -4. Langkah 2: -30 - (-4) = -30 + 4 = -26.'
+            },
+            {
+                id: 'lt-6',
+                level: 'Menengah • Kurung & Pembagian',
+                question: 'Hitunglah hasil dari:  (18 - 30) ÷ (-3) + (-9) = ...',
+                hint: '1) Hitung dalam kurung (18 - 30). 2) Bagi hasilnya dengan (-3). 3) Tambahkan dengan (-9).',
+                answer: '-5',
+                explanation: 'Langkah 1: 18 - 30 = -12. Langkah 2: (-12) ÷ (-3) = 4. Langkah 3: 4 + (-9) = -5.'
+            },
+            {
+                id: 'lt-7',
+                level: 'Penerapan • Soal Cerita Suhu',
+                question: 'Suhu awal sebuah ruangan adalah 22°C. Saat AC dinyalakan, suhu turun 3°C setiap 10 menit. Berapa °C suhu ruangan setelah 50 menit?',
+                hint: 'Turun sebanyak 50 ÷ 10 = 5 kali. Kalimat matematikanya: 22 + (5 × (-3)).',
+                answer: '7',
+                explanation: '22 + (5 × (-3)) = 22 + (-15) = 7°C.'
+            },
+            {
+                id: 'lt-8',
+                level: 'Penerapan • Soal Cerita Skor',
+                question: 'Aturan kuis: benar +4, salah -2, kosong 0. Dari 20 soal, Andi menjawab 14 benar dan 5 salah. Berapa total skor Andi?',
+                hint: 'Hitung: (14 × 4) + (5 × (-2)) + (1 × 0).',
+                answer: '46',
+                explanation: 'Skor benar = 14 × 4 = 56. Skor salah = 5 × (-2) = -10. Total skor = 56 + (-10) = 46.'
+            }
+        ];
+
+        const solvedStatus = new Set();
+
+        function normalizeAnswer(str) {
+            let clean = String(str).trim().replace(/\s+/g, '');
+            if (clean.startsWith('+')) clean = clean.substring(1);
+            return clean;
+        }
+
+        function updateScores() {
+            let wuCorrect = warmupQuestions.filter(q => solvedStatus.has(q.id)).length;
+            let ltCorrect = latihanQuestions.filter(q => solvedStatus.has(q.id)).length;
+            const total = wuCorrect + ltCorrect;
+
+            document.getElementById('warmup-score').textContent = `${wuCorrect} / ${warmupQuestions.length}`;
+            document.getElementById('latihan-score').textContent = `${ltCorrect} / ${latihanQuestions.length}`;
+            document.getElementById('global-score').textContent = `${total} / ${warmupQuestions.length + latihanQuestions.length}`;
+
+            const summaryEl = document.getElementById('summary-feedback');
+            if (total === 16) {
+                summaryEl.innerHTML = `<span class="text-emerald-700 font-semibold">🎉 Hebat! Semua 16 soal berhasil kamu jawab dengan benar!</span>`;
+            } else if (total > 0) {
+                summaryEl.textContent = `Kamu sudah menyelesaikan ${total} dari 16 soal. Lanjutkan hingga semua terjawab benar!`;
+            } else {
+                summaryEl.textContent = `Kerjakan seluruh soal Warm-Up dan Latihan Terbimbing untuk melihat evaluasi belajarmu.`;
+            }
+        }
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            container.innerHTML = warmupQuestions.map((q, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5" id="card-${q.id}">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-xs">Soal ${idx + 1}</span>
+                        <span class="text-xs font-medium text-slate-500">${q.tag}</span>
+                    </div>
+                    <p class="font-mono text-base font-bold text-slate-900">${q.question}</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-${q.id}" placeholder="Jawaban..."
+                            onkeydown="if(event.key==='Enter') checkWarmup('${q.id}')"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="button" onclick="checkWarmup('${q.id}')"
+                            class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs transition shadow-sm shrink-0">
+                            Cek
+                        </button>
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden p-2.5 rounded-lg text-xs"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkWarmup(qId) {
+            const q = warmupQuestions.find(item => item.id === qId);
+            const inputEl = document.getElementById(`input-${qId}`);
+            const fbEl = document.getElementById(`feedback-${qId}`);
+            const val = normalizeAnswer(inputEl.value);
+
+            if (!val) return;
+            fbEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+
+            if (val === normalizeAnswer(q.answer)) {
+                inputEl.classList.remove('border-rose-400');
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                fbEl.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                fbEl.innerHTML = `<strong>✅ Benar!</strong> ${q.explanation}`;
+                solvedStatus.add(qId);
+            } else {
+                inputEl.classList.remove('border-emerald-500');
+                inputEl.classList.add('border-rose-400');
+                fbEl.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+                fbEl.innerHTML = `<strong>❌ Kurang tepat.</strong> Cek lagi tanda positif/negatifnya!`;
+            }
+            updateScores();
+        }
+
+        function loadSimulator(index) {
+            const c = simCases[index];
+            document.getElementById('sim-expression').textContent = c.expr;
+            document.getElementById('sim-steps').innerHTML = c.steps.map((s, i) => `
+                <div class="p-2.5 rounded-lg ${i === c.steps.length - 1 ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold' : 'bg-slate-800 border border-slate-700 text-slate-200'}">
+                    ${s}
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.sim-tab').forEach((btn, i) => {
+                btn.className = i === index
+                    ? 'sim-tab px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white'
+                    : 'sim-tab px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+            });
+        }
+
+        function renderLatihan() {
+            const container = document.getElementById('latihan-container');
+            container.innerHTML = latihanQuestions.map((q, idx) => `
+                <div class="pt-6 first:pt-0" id="card-${q.id}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">Latihan ${idx + 1}</span>
+                            <span class="text-xs font-medium text-slate-500">${q.level}</span>
+                        </div>
+                        <button type="button" onclick="toggleHint('${q.id}')"
+                            class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+                            💡 Minta Petunjuk
+                        </button>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${q.question}</p>
+
+                    <div id="hint-${q.id}" class="hidden mt-3 p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-indigo-950">
+                        <strong class="text-indigo-700">🧭 Petunjuk:</strong> ${q.hint}
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 mt-3 max-w-md">
+                        <input type="text" id="input-${q.id}" placeholder="Masukkan hasil akhir..."
+                            onkeydown="if(event.key==='Enter') checkLatihan('${q.id}')"
+                            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="button" onclick="checkLatihan('${q.id}')"
+                            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm">
+                            Periksa
+                        </button>
+                    </div>
+
+                    <div id="feedback-${q.id}" class="hidden mt-3 p-4 rounded-xl text-sm"></div>
+                </div>
+            `).join('');
+        }
+
+        function toggleHint(qId) {
+            document.getElementById(`hint-${qId}`).classList.toggle('hidden');
+        }
+
+        function checkLatihan(qId) {
+            const q = latihanQuestions.find(item => item.id === qId);
+            const inputEl = document.getElementById(`input-${qId}`);
+            const fbEl = document.getElementById(`feedback-${qId}`);
+            const val = normalizeAnswer(inputEl.value);
+
+            if (!val) return;
+            fbEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+            if (val === normalizeAnswer(q.answer)) {
+                inputEl.classList.remove('border-rose-400');
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                fbEl.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                fbEl.innerHTML = `<strong>✅ Benar! (${q.answer})</strong><p class="mt-1 text-slate-700"><strong>Pembahasan:</strong> ${q.explanation}</p>`;
+                solvedStatus.add(qId);
+            } else {
+                inputEl.classList.remove('border-emerald-500');
+                inputEl.classList.add('border-rose-400');
+                fbEl.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+                fbEl.innerHTML = `<strong>❌ Belum Tepat.</strong> Periksa urutan operasinya (Kurung → ×/÷ → +/−), atau klik <strong>"💡 Minta Petunjuk"</strong>.`;
+            }
+            updateScores();
+        }
+
+        function resetAllProgress() {
+            solvedStatus.clear();
+            renderWarmup();
+            renderLatihan();
+            updateScores();
+            document.getElementById('warmup').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = function () {
+            renderWarmup();
+            renderLatihan();
+            loadSimulator(0);
+            updateScores();
+        };
+    </script>
+</body>
+</html>
